@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Projetos - Projeto Integrador</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/quiz.css"/>
+  <link rel="shortcut icon" href="assets/images/www.png" type="image/x-icon">
+</head>
+
+<body>
+  <header>
+    <a href="https://unifagoc.edu.br/">
+      <img src="assets/images/Uni.png" alt="Logo da Unifagoc" id="unifagoc" />
+    </a>
+    <h1 id="titulo">Projeto Integrador</h1>
+    <div class="espaco-vazio"></div>
+  </header>
+
+  <nav class="grade">
+    <a href="index.html"><div>Home</div></a>
+    <a href="projetos.html"><div>Projetos</div></a>
+    <a href="integrantes.html"><div>Integrantes</div></a>
+    <a href="quiz.html"><div id="pa">Quiz</div></a>
+  </nav>
+
+  <main>
+    <section class="proj">
+      <div class="card">
+        <a href="#" class="card-link" onclick="startQuiz('odontologia');return false;">
+          <img src="assets/images/odontologia.jpeg" alt="Odontologia" />
+          <h3>Odontologia</h3>
+        </a>
+      </div>
+
+      <div class="card">
+        <a href="#" class="card-link" onclick="startQuiz('direito');return false;">
+          <img src="assets/images/direito.png " alt="Direito" />
+          <h3>Direito</h3>
+        </a>
+      </div>
+
+      <div class="card">
+        <a href="#" class="card-link" onclick="startQuiz('computacao');return false;">
+          <img src="assets/images/computação.jpeg" alt="Computação" />
+          <h3>Computação</h3>
+        </a>
+      </div>
+
+      <div class="card">
+        <a href="#" class="card-link" onclick="startQuiz('pedagogia');return false;">
+          <img src="assets/images/pedagogia.jpeg" alt="Pedagogia" />
+          <h3>Pedagogia</h3>
+        </a>
+      </div>
+    </section>
+
+  <div class="quiz-container" id="quizContainer" style="display:none;">
+    <button id="exitQuizBtn" class="exit-quiz-btn" aria-label="Sair do quiz">✕</button>
+    <h2 class="quiz-title" id="quizTitle">Quiz de Exemplo</h2>
+    <div class="question-number" id="questionNumber"></div>
+    <div class="question-text" id="questionText"></div>
+    <div class="options-list" id="optionsList"></div>
+    <button class="check-btn" id="checkBtn" disabled>Verificar</button>
+    <div id="feedback"></div>
+    <div id="explanation" style="margin: 10px 0; color: #2e3e38; font-size: 1em;"></div>
+    <div class="nav-btns">
+      <button class="back-btn" id="backBtn" disabled>Voltar</button>
+      <button class="next-btn" id="nextBtn" disabled>Próxima</button>
+    </div>
+    <div style="display:flex;justify-content:center;margin-top:24px;">
+      <button id="backToStartBtnQuiz"
+        style="padding: 6px 18px; border-radius: 12px; border: none; font-size: 0.98em; font-weight: 500; background: none; color: #bbb; cursor: pointer; transition: color 0.15s, background 0.15s; box-shadow: none; letter-spacing: 0.5px;"
+        onmouseover="this.style.color='#fff'; this.style.background='#23272f';"
+        onmouseout="this.style.color='#bbb'; this.style.background='none';"
+        aria-label="Voltar à seleção de quiz">
+        ← Voltar à seleção de quiz
+      </button>
+    </div>
+  </div>
+
+
+  <script src="scripts/quiz.js"></script>
+  <script>
+    // Feedback visual nos botões de opção
+    const style = document.createElement('style');
+    style.innerHTML = `
+      .option-btn:hover, .quiz-option-btn:hover {
+        background: #e0f7fa;
+        color: #1976d2;
+        box-shadow: 0 2px 8px #2196f355;
+        outline: 2px solid #2196f3;
+      }
+      .option-btn:focus, .quiz-option-btn:focus {
+        outline: 3px solid #43cea2;
+        background: #f1f8e9;
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+
+  </main>
+
+  <footer>
+    UNIFAGOC 2025
+  </footer>
+
+  <button id="btnTopo" title="Voltar ao topo">⬆</button>
+
+  <script>
+    const btnTopo = document.getElementById('btnTopo');
+    window.addEventListener('scroll', () => {
+      btnTopo.classList.toggle('show', window.scrollY > 100);
+    });
+    btnTopo.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+
+</body>
+</html>
